@@ -2,8 +2,79 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    /* Palet Utama Portal Institut Informatika (sesuai design/) */
+    --color-primary: #0B1B3B;
+    --color-primary-soft: #213050;
+    --color-primary-container: #D9E2FF;
+    --color-on-primary: #FFFFFF;
+    --color-on-primary-container: #0B1B3B;
+
+    --color-accent: #06B6D4;
+    --color-accent-bright: #22D3EE;
+    --color-accent-dark: #0891B2;
+    --color-accent-container: #D8F6FF;
+    --color-on-accent: #0B1B3B;
+    --color-on-accent-container: #003640;
+
+    --color-surface: #F8FAFC;
+    --color-surface-card: #FFFFFF;
+    --color-surface-muted: #EEF0FF;
+    --color-on-surface: #0B1B3B;
+    --color-on-surface-variant: #45464E;
+
+    --color-outline: #C5C6CF;
+    --color-outline-variant: #E2E2EB;
+
+    --color-success: #0F766E;
+    --color-warning: #B45309;
+    --color-error: #BA1A1A;
+
+    /* Tipografi */
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Radius */
+    --radius-card: 16px;
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+    }
+
+    body {
+        @apply bg-surface text-on-surface font-sans antialiased overflow-x-clip;
+    }
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Pola grid teknologi halus untuk hero, banner halaman, dan placeholder visual */
+.bg-tech-grid {
+    background-image:
+        linear-gradient(to right, rgba(34, 211, 238, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(34, 211, 238, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+}
+
+.bg-tech-dots {
+    background-image: radial-gradient(rgba(34, 211, 238, 0.22) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Sembunyikan scrollbar horizontal pada deretan chip tag mobile */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
