@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Institut Informatika — Tambah Proyek Mahasiswa (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="5e15feadc5045417===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0B1B3B',
+        'on-primary': '#FFFFFF',
+        'primary-soft': '#213050',
+        'on-primary-soft': '#FFFFFF',
+        'primary-container': '#D9E2FF',
+        'on-primary-container': '#0B1B3B',
+        'accent': '#06B6D4',
+        'on-accent': '#0B1B3B',
+        'accent-container': '#D8F6FF',
+        'on-accent-container': '#003640',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1B3B',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1B3B',
+        'surface-muted': '#EEF0FF',
+        'on-surface-variant': '#45464E',
+        'outline': '#C5C6CF',
+        'outline-variant': '#E2E2EB',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '40px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Navbar Admin Mobile dengan Hamburger -->
+    <header class="sticky top-0 z-40 bg-primary text-on-primary border-b border-primary-soft">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="../beranda/HalamanBerandaMobile.html" class="flex items-center gap-gutter-sm min-w-0 rounded-md">
+          <div class="w-9 h-9 rounded-md bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">terminal</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-on-primary leading-tight truncate" data-design-text-token="title-md">Institut Informatika</span>
+            <span class="font-label text-label-sm text-primary-container truncate" data-design-text-token="label-sm">Panel Admin</span>
+          </div>
+        </a>
+
+        <button id="menu-toggle-btn" type="button" aria-expanded="false" aria-controls="mobile-nav-drawer" aria-label="Buka menu admin" class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-primary-soft text-on-primary hover:bg-accent hover:text-on-accent transition-colors duration-state-change ease-state-change shrink-0">
+          <span id="menu-toggle-icon" class="material-symbols-outlined text-headline-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Drawer Menu Admin -->
+      <nav id="mobile-nav-drawer" hidden aria-label="Menu Admin Mobile" class="bg-primary border-t border-primary-soft px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="DashboardAdminMobile.html" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="#berita" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">newspaper</span>
+          <span data-design-text-token="label-lg">Berita</span>
+        </a>
+        <a href="#pengumuman" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">campaign</span>
+          <span data-design-text-token="label-lg">Pengumuman</span>
+        </a>
+        <a href="#tambah-proyek" aria-current="page" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md bg-accent text-on-accent font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">folder_code</span>
+          <span data-design-text-token="label-lg">Proyek Mahasiswa</span>
+        </a>
+        <a href="#tag" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">sell</span>
+          <span data-design-text-token="label-lg">Tag</span>
+        </a>
+        <a href="#program-studi" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">school</span>
+          <span data-design-text-token="label-lg">Program Studi</span>
+        </a>
+        <a href="#fasilitas" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">apartment</span>
+          <span data-design-text-token="label-lg">Fasilitas</span>
+        </a>
+        <a href="#pengaturan" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Pengaturan</span>
+        </a>
+        <a href="#user" class="flex items-center gap-gutter-sm px-3 py-3 rounded-md text-on-primary hover:bg-primary-soft font-label text-label-lg">
+          <span class="material-symbols-outlined text-title-lg text-primary-container" aria-hidden="true">group</span>
+          <span data-design-text-token="label-lg">User</span>
+        </a>
+
+        <div class="mt-gutter-xs pt-gutter-sm border-t border-primary-soft flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <span class="font-label text-label-md text-on-primary truncate" data-design-text-token="label-md">Dr. Budi Santoso</span>
+            <span class="font-label text-label-sm text-primary-container truncate" data-design-text-token="label-sm">Super Admin</span>
+          </div>
+          <a href="LoginAdminMobile.html" class="inline-flex items-center gap-gutter-xs px-3 py-2.5 rounded-md bg-primary-soft font-label text-label-md text-accent shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Keluar</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="tambah-proyek" class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Header Halaman -->
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Tambah Proyek Mahasiswa</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tambahkan karya proyek mahasiswa baru ke katalog portofolio portal.</p>
+      </div>
+
+      <!-- Form Satu Kolom -->
+      <form id="add-project-form" class="flex flex-col gap-gutter-lg">
+
+        <!-- Kartu Informasi Proyek -->
+        <div class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface-card border-b border-outline-variant pb-gutter-sm" data-design-text-token="title-lg">Informasi Proyek</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="project-title" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Judul Proyek</label>
+            <input id="project-title" name="title" type="text" placeholder="Contoh: SiPintar: Analitik Energi Gedung Kampus" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="project-slug" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Slug URL</label>
+            <input id="project-slug" name="slug" type="text" placeholder="sipintar-analitik-energi-gedung-kampus" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant font-mono text-mono-sm text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="student-name" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Nama Mahasiswa</label>
+            <input id="student-name" name="studentName" type="text" placeholder="Contoh: Nadia Putri &amp; Tim" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="project-year" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Tahun</label>
+            <input id="project-year" name="year" type="number" value="2026" min="2020" max="2030" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="project-summary" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Ringkasan</label>
+            <textarea id="project-summary" name="summary" rows="2" placeholder="Ringkasan singkat proyek untuk kartu portofolio..." class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="project-description" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Deskripsi Lengkap</label>
+            <textarea id="project-description" name="description" rows="4" placeholder="Jelaskan latar belakang, arsitektur teknologi, serta hasil uji coba proyek..." class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent"></textarea>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="demo-url" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">URL Demo</label>
+            <input id="demo-url" name="demoUrl" type="url" placeholder="https://demo.institut-informatika.ac.id/sipintar" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="repo-url" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">URL Repository</label>
+            <input id="repo-url" name="repoUrl" type="url" placeholder="https://github.com/institut-informatika/sipintar" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+          </div>
+        </div>
+
+        <!-- Kartu Klasifikasi & Media -->
+        <div class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-title text-title-lg text-on-surface-card border-b border-outline-variant pb-gutter-sm" data-design-text-token="title-lg">Klasifikasi &amp; Media</h2>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="study-program" class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Program Studi</label>
+            <select id="study-program" name="studyProgram" class="w-full px-gutter-md py-3 rounded-md bg-surface border border-outline-variant text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent">
+              <option value="S1 Teknik Informatika">S1 Teknik Informatika</option>
+              <option value="S1 Sistem Informasi">S1 Sistem Informasi</option>
+              <option value="S1 Sains Data &amp; AI">S1 Sains Data &amp; AI</option>
+              <option value="S1 Keamanan Siber">S1 Keamanan Siber</option>
+            </select>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Pilihan Tag</span>
+            <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Pilih tag proyek">
+              <button type="button" aria-pressed="true" class="tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">AI</span>
+              </button>
+              <button type="button" aria-pressed="false" class="tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-md">Web</span>
+              </button>
+              <button type="button" aria-pressed="false" class="tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-md">Mobile</span>
+              </button>
+              <button type="button" aria-pressed="true" class="tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-md">IoT</span>
+              </button>
+              <button type="button" aria-pressed="false" class="tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container">
+                <span data-design-text-token="label-md">Cybersecurity</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Upload Gambar</span>
+            <label for="project-image" class="border-2 border-dashed border-outline rounded-lg bg-surface p-gutter-lg flex flex-col items-center justify-center gap-gutter-sm text-center cursor-pointer">
+              <div class="w-10 h-10 rounded-md bg-accent-container text-on-accent-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_upload</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Pilih file gambar utama</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PNG, JPG, WEBP maks. 2 MB</span>
+              </div>
+              <input id="project-image" name="image" type="file" accept="image/*" class="sr-only">
+            </label>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <span class="font-label text-label-lg text-on-surface-card" data-design-text-token="label-lg">Status Publikasi</span>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <label class="flex items-center justify-center gap-gutter-xs px-3 py-3 rounded-md border border-outline-variant bg-surface text-on-surface cursor-pointer has-[:checked]:bg-primary-container has-[:checked]:border-primary has-[:checked]:text-on-primary-container">
+                <input type="radio" name="status" value="Draft" class="sr-only">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Draft</span>
+              </label>
+              <label class="flex items-center justify-center gap-gutter-xs px-3 py-3 rounded-md border border-outline-variant bg-surface text-on-surface cursor-pointer has-[:checked]:bg-accent-container has-[:checked]:border-accent has-[:checked]:text-on-accent-container">
+                <input type="radio" name="status" value="Terbit" checked class="sr-only">
+                <span class="font-label text-label-md" data-design-text-token="label-md">Terbit</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Batal & Simpan (Touch-friendly) -->
+        <div class="flex items-center gap-gutter-md">
+          <a href="DashboardAdminMobile.html" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-surface-card text-on-surface border border-outline-variant px-gutter-md py-3.5 rounded-md font-label text-label-lg">
+            <span data-design-text-token="label-lg">Batal</span>
+          </a>
+
+          <button type="submit" class="flex-1 inline-flex items-center justify-center gap-gutter-xs bg-primary text-on-primary px-gutter-md py-3.5 rounded-md font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-soft">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+            <span data-design-text-token="label-lg">Simpan</span>
+          </button>
+        </div>
+
+      </form>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('menu-toggle-btn');
+      const icon = document.getElementById('menu-toggle-icon');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      btn.addEventListener('click', function () {
+        const isOpen = !drawer.hidden;
+        drawer.hidden = isOpen;
+        btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+        icon.textContent = isOpen ? 'menu' : 'close';
+      });
+
+      const titleInput = document.getElementById('project-title');
+      const slugInput = document.getElementById('project-slug');
+      const tagButtons = Array.from(document.querySelectorAll('.tag-toggle'));
+
+      titleInput.addEventListener('input', function () {
+        const slug = titleInput.value
+          .toLowerCase()
+          .trim()
+          .replace(/[^a-z0-9\s-]/g, '')
+          .replace(/\s+/g, '-')
+          .replace(/-+/g, '-');
+        slugInput.value = slug;
+      });
+
+      tagButtons.forEach(function (tagBtn) {
+        tagBtn.addEventListener('click', function () {
+          const pressed = tagBtn.getAttribute('aria-pressed') === 'true';
+          tagBtn.setAttribute('aria-pressed', pressed ? 'false' : 'true');
+          if (!pressed) {
+            tagBtn.className = 'tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change ease-state-change';
+          } else {
+            tagBtn.className = 'tag-toggle inline-flex items-center px-3.5 py-2.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-primary-container';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
