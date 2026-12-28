@@ -27,6 +27,9 @@
                                    class="w-full rounded-md border {{ $errors->has('settings.'.$setting->key) ? 'border-error' : 'border-outline-variant' }} bg-surface px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent">
                         @endif
                         @error('settings.'.$setting->key) <p class="mt-1 text-xs text-error">{{ $message }}</p> @enderror
+                        @if ($setting->type === 'image')
+                            <img src="{{ image_url(old('settings.'.$setting->key, $setting->value)) }}" alt="Pratinjau {{ $setting->key }}" class="mt-3 aspect-video w-full max-w-xs rounded-md border border-outline-variant bg-surface object-cover">
+                        @endif
                     </div>
                 @endforeach
             </section>

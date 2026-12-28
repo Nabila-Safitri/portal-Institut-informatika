@@ -16,7 +16,7 @@
                         <article class="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-card transition-colors hover:border-accent/50">
                             <div class="aspect-[16/10] overflow-hidden bg-primary">
                                 @if ($facility->image)
-                                    <img src="{{ $facility->image }}" alt="{{ $facility->name }}" class="h-full w-full object-cover" loading="lazy">
+                                    <img src="{{ image_url($facility->image) }}" alt="{{ $facility->name }}" class="h-full w-full object-cover" loading="lazy">
                                 @else
                                     <div class="bg-tech-grid flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-8 text-center">
                                         <span class="flex h-14 w-14 items-center justify-center rounded-2xl bg-accent/15 text-accent-bright ring-1 ring-accent/35">

@@ -32,7 +32,7 @@
                 <div class="min-w-0 lg:col-span-8">
                     <div class="overflow-hidden rounded-2xl border border-outline-variant bg-primary">
                         @if ($project->thumbnail)
-                            <img src="{{ $project->thumbnail }}" alt="{{ $project->title }}" class="aspect-video w-full object-cover">
+                            <img src="{{ image_url($project->thumbnail) }}" alt="{{ $project->title }}" class="aspect-video w-full object-cover">
                         @else
                             <div class="bg-tech-grid flex aspect-[16/9] w-full flex-col items-center justify-center bg-gradient-to-br from-[#07152f] via-primary-soft to-[#0b4f6c] p-8 text-center">
                                 <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/15 text-accent-bright ring-1 ring-accent/35">

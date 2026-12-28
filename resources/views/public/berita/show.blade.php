@@ -50,7 +50,7 @@
             {{-- Thumbnail --}}
             <div class="mt-8 overflow-hidden rounded-2xl border border-outline-variant bg-primary">
                 @if ($news->thumbnail)
-                    <img src="{{ $news->thumbnail }}" alt="{{ $news->title }}" class="aspect-video w-full object-cover">
+                    <img src="{{ image_url($news->thumbnail) }}" alt="{{ $news->title }}" class="aspect-video w-full object-cover">
                 @else
                     <div class="bg-tech-grid flex aspect-[16/7] w-full items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-8">
                         <span class="flex h-16 w-16 items-center justify-center rounded-2xl bg-accent/15 text-accent-bright ring-1 ring-accent/35">

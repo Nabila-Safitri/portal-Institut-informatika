@@ -67,7 +67,7 @@
                 <div class="lg:col-span-5">
                     @if ($heroImage)
                         <div class="overflow-hidden rounded-2xl border border-accent/30 bg-primary-soft p-2 shadow-2xl shadow-black/30">
-                            <img src="{{ $heroImage }}" alt="{{ $heroTitle }}" class="aspect-[4/3] w-full rounded-xl object-cover">
+                            <img src="{{ image_url($heroImage) }}" alt="{{ $heroTitle }}" class="aspect-[4/3] w-full rounded-xl object-cover">
                         </div>
                     @else
                         <div class="relative overflow-hidden rounded-2xl border border-accent/30 bg-primary-soft/75 p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-7">
@@ -122,7 +122,7 @@
                 <div class="lg:col-span-4">
                     <div class="mx-auto max-w-xs overflow-hidden rounded-2xl border-2 border-accent/40 bg-primary shadow-md lg:max-w-none">
                         @if ($leaderPhoto)
-                            <img src="{{ $leaderPhoto }}" alt="{{ $leaderName }}" class="aspect-[4/5] w-full object-cover">
+                            <img src="{{ image_url($leaderPhoto) }}" alt="{{ $leaderName }}" class="aspect-[4/5] w-full object-cover">
                         @else
                             <div class="bg-tech-grid flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-8 text-center">
                                 <span class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-accent/60 bg-primary/70 text-2xl font-extrabold text-accent-bright">
@@ -273,7 +273,7 @@
                         <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-outline-variant bg-surface-card">
                             <div class="aspect-[16/10] overflow-hidden bg-primary">
                                 @if ($facility->image)
-                                    <img src="{{ $facility->image }}" alt="{{ $facility->name }}" class="h-full w-full object-cover" loading="lazy">
+                                    <img src="{{ image_url($facility->image) }}" alt="{{ $facility->name }}" class="h-full w-full object-cover" loading="lazy">
                                 @else
                                     <div class="bg-tech-grid flex h-full w-full items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-5">
                                         <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent-bright ring-1 ring-accent/30">

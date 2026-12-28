@@ -34,6 +34,7 @@
                    class="w-full rounded-md border {{ $errors->has('image') ? 'border-error' : 'border-outline-variant' }} bg-surface px-3 py-2 text-sm">
             <p class="mt-1 text-xs text-on-surface-variant">jpg, jpeg, png, webp · maksimal 2 MB</p>
             @error('image') <p class="mt-1 text-xs text-error">{{ $message }}</p> @enderror
+            <img src="{{ image_url(old('image', $facility->image)) }}" alt="Pratinjau gambar" class="mt-3 aspect-video w-full max-w-xs rounded-md border border-outline-variant bg-surface object-cover">
             @if ($facility->image)
                 <label class="mt-2 inline-flex items-center gap-2 text-xs text-on-surface-variant">
                     <input type="checkbox" name="remove_image" value="1"> Hapus gambar saat ini

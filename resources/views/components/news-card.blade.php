@@ -4,7 +4,7 @@
     <a href="{{ route('news.show', $news) }}" class="relative block aspect-video overflow-hidden bg-primary">
         @if ($news->thumbnail)
             <img
-                src="{{ $news->thumbnail }}"
+                src="{{ image_url($news->thumbnail) }}"
                 alt="{{ $news->title }}"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"

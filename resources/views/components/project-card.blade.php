@@ -16,7 +16,7 @@
     <a href="{{ route('portfolio.show', $project) }}" class="relative block aspect-[16/10] overflow-hidden bg-primary">
         @if ($project->thumbnail)
             <img
-                src="{{ $project->thumbnail }}"
+                src="{{ image_url($project->thumbnail) }}"
                 alt="{{ $project->title }}"
                 class="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 loading="lazy"
