@@ -10,6 +10,9 @@
         ['label' => 'Pengumuman', 'route' => 'announcements.index', 'active' => request()->routeIs('announcements.*')],
         ['label' => 'Portofolio', 'route' => 'portfolio.index', 'active' => request()->routeIs('portfolio.*')],
     ];
+
+    $adminRoute = auth()->check() ? 'admin.dashboard' : 'login';
+    $adminLabel = auth()->check() ? 'Dashboard' : 'Masuk Admin';
 @endphp
 
 <header
@@ -47,6 +50,13 @@
                 </a>
             @endforeach
         </nav>
+
+        <a
+            href="{{ route($adminRoute) }}"
+            class="hidden shrink-0 items-center rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-soft lg:inline-flex"
+        >
+            {{ $adminLabel }}
+        </a>
 
         {{-- Tombol Menu Mobile --}}
         <button
@@ -94,6 +104,13 @@
                     {{ $item['label'] }}
                 </a>
             @endforeach
+            <a
+                href="{{ route($adminRoute) }}"
+                @click="open = false"
+                class="flex min-h-[44px] items-center rounded-lg bg-primary px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-soft"
+            >
+                {{ $adminLabel }}
+            </a>
         </nav>
     </div>
 </header>
