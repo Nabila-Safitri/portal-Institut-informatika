@@ -41,6 +41,13 @@ class HomeController extends Controller
             ->limit(4)
             ->get();
 
+        $heroProjects = StudentProject::query()
+            ->published()
+            ->with('tags')
+            ->latest('published_at')
+            ->limit(3)
+            ->get();
+
         $featuredProjects = StudentProject::query()
             ->published()
             ->featured()
@@ -69,6 +76,7 @@ class HomeController extends Controller
             'facilities',
             'latestNews',
             'latestAnnouncements',
+            'heroProjects',
             'featuredProjects',
             'missionItems',
         ));

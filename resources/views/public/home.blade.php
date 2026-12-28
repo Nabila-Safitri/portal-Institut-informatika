@@ -76,43 +76,36 @@
                             <img src="{{ image_url($heroImage) }}" alt="{{ $heroTitle }}" class="aspect-[4/3] w-full rounded-xl object-cover">
                         </div>
                     @else
-                        <div class="relative overflow-hidden rounded-2xl border border-accent/30 bg-primary-soft/75 p-6 shadow-2xl shadow-black/30 backdrop-blur sm:p-7">
-                            <div class="bg-tech-dots pointer-events-none absolute inset-0 opacity-40"></div>
-                            <div class="relative space-y-5">
-                                <div class="flex items-center justify-between">
-                                    <span class="font-mono text-xs font-semibold text-accent-bright">institut-informatika // portal</span>
-                                    <span class="flex gap-1.5" aria-hidden="true">
-                                        <span class="h-2.5 w-2.5 rounded-full bg-accent/80"></span>
-                                        <span class="h-2.5 w-2.5 rounded-full bg-slate-500"></span>
-                                        <span class="h-2.5 w-2.5 rounded-full bg-slate-600"></span>
-                                    </span>
-                                </div>
+                        <div class="rounded-2xl border border-outline-variant border-t-4 border-t-accent bg-surface-card p-5 shadow-2xl shadow-black/30 sm:p-6">
+                            <h2 class="font-serif text-lg font-bold text-primary sm:text-xl">Karya Mahasiswa</h2>
 
-                                <div class="grid grid-cols-2 gap-3">
-                                    <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-serif text-2xl font-bold text-accent-bright">{{ $studyPrograms->count() }}+</p>
-                                        <p class="mt-1 text-xs font-medium text-slate-300">Program Studi Aktif</p>
-                                    </div>
-                                    <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-serif text-2xl font-bold text-white">{{ $facilities->count() }}+</p>
-                                        <p class="mt-1 text-xs font-medium text-slate-300">Fasilitas &amp; Lab</p>
-                                    </div>
-                                    <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-serif text-2xl font-bold text-white">{{ $latestNews->count() > 0 ? 'Aktif' : '—' }}</p>
-                                        <p class="mt-1 text-xs font-medium text-slate-300">Riset &amp; Publikasi</p>
-                                    </div>
-                                    <div class="rounded-xl border border-accent/40 bg-accent/10 p-4">
-                                        <p class="font-serif text-2xl font-bold text-accent-bright">{{ $featuredProjects->count() }}+</p>
-                                        <p class="mt-1 text-xs font-medium text-slate-200">Karya Unggulan</p>
-                                    </div>
-                                </div>
+                            <div class="mt-3 divide-y divide-outline-variant">
+                                @forelse ($heroProjects as $project)
+                                    <div class="py-4 first:pt-1 last:pb-1">
+                                        <a
+                                            href="{{ route('portfolio.show', $project) }}"
+                                            class="font-semibold leading-snug text-primary transition-colors hover:text-accent-dark"
+                                        >
+                                            {{ $project->title }}
+                                        </a>
+                                        <p class="mt-1 text-xs text-on-surface-variant">{{ $project->student_name }}</p>
 
-                                <div class="flex flex-wrap gap-2 pt-1">
-                                    <x-badge variant="dark-accent" :mono="true">AI &amp; ML</x-badge>
-                                    <x-badge variant="dark-accent" :mono="true">Web</x-badge>
-                                    <x-badge variant="dark-accent" :mono="true">IoT</x-badge>
-                                    <x-badge variant="dark-accent" :mono="true">Cybersecurity</x-badge>
-                                </div>
+                                        @if ($project->tags->isNotEmpty())
+                                            <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                                @foreach ($project->tags as $tag)
+                                                    <a
+                                                        href="{{ route('portfolio.index', ['tag' => $tag->slug]) }}"
+                                                        class="inline-flex items-center rounded-full bg-accent-container px-3 py-1 text-xs font-semibold text-on-accent-container transition-colors hover:bg-accent hover:text-on-accent"
+                                                    >
+                                                        {{ $tag->name }}
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        @endif
+                                    </div>
+                                @empty
+                                    <p class="py-5 text-sm text-on-surface-variant">Belum ada proyek</p>
+                                @endforelse
                             </div>
                         </div>
                     @endif
