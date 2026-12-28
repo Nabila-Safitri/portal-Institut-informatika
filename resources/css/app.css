@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Source+Sans+3:wght@400;600;700;800&display=swap');
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
@@ -13,12 +14,12 @@
     --color-on-primary: #FFFFFF;
     --color-on-primary-container: #0B1B3B;
 
-    --color-accent: #06B6D4;
-    --color-accent-bright: #22D3EE;
-    --color-accent-dark: #0891B2;
-    --color-accent-container: #D8F6FF;
+    --color-accent: #E3B95B;
+    --color-accent-bright: #E3B95B;
+    --color-accent-dark: #85610F;
+    --color-accent-container: #FBF0D3;
     --color-on-accent: #0B1B3B;
-    --color-on-accent-container: #003640;
+    --color-on-accent-container: #0B1B3B;
 
     --color-surface: #F8FAFC;
     --color-surface-card: #FFFFFF;
@@ -34,9 +35,10 @@
     --color-error: #BA1A1A;
 
     /* Tipografi */
-    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif,
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-serif: 'Libre Baskerville', Georgia, 'Times New Roman', serif;
+    --font-mono: 'Source Sans 3', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     /* Radius */
     --radius-card: 16px;
@@ -50,6 +52,10 @@
 
     body {
         @apply bg-surface text-on-surface font-sans antialiased overflow-x-clip;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
     }
 }
 

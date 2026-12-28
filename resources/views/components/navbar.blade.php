@@ -30,7 +30,7 @@
                 </svg>
             </span>
             <span class="min-w-0">
-                <span class="block truncate text-sm font-bold leading-tight text-primary sm:text-base">{{ $siteName }}</span>
+                <span class="block truncate font-serif text-sm font-bold leading-tight text-primary sm:text-base">{{ $siteName }}</span>
                 <span class="block truncate text-[11px] font-medium text-on-surface-variant">Portal Akademik &amp; Inovasi</span>
             </span>
         </a>

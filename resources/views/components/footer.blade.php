@@ -33,7 +33,7 @@
                             <line x1="12" y1="19" x2="20" y2="19" />
                         </svg>
                     </span>
-                    <span class="text-lg font-bold tracking-tight text-white">{{ $siteName }}</span>
+                    <span class="font-serif text-lg font-bold tracking-tight text-white">{{ $siteName }}</span>
                 </a>
                 <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
                     {{ $siteTagline }}

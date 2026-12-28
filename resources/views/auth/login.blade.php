@@ -13,7 +13,7 @@
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3 self-start">
                     <span class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center font-bold shrink-0">&lt;/&gt;</span>
                     <span class="flex flex-col">
-                        <span class="font-bold leading-tight">Institut Informatika</span>
+                        <span class="font-serif font-bold leading-tight">Institut Informatika</span>
                         <span class="text-xs text-primary-container">Portal Akademik &amp; Riset</span>
                     </span>
                 </a>

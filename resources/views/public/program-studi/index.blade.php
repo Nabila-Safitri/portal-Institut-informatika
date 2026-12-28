@@ -19,7 +19,7 @@
                                     <img src="{{ image_url($program->image) }}" alt="{{ $program->name }}" class="h-full w-full object-cover" loading="lazy">
                                 </div>
                             @else
-                                <div class="bg-tech-grid flex items-center justify-between bg-gradient-to-r from-primary via-primary-soft to-accent-dark/80 px-6 py-5">
+                                <div class="bg-tech-grid flex items-center justify-between bg-gradient-to-r from-primary via-primary-soft to-accent/80 px-6 py-5">
                                     <x-badge variant="dark-accent" :mono="true">{{ $program->degree }}</x-badge>
                                     @if ($program->accreditation)
                                         <span class="rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/20">

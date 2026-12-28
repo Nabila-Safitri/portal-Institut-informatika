@@ -10,7 +10,7 @@
             <a href="{{ $item['route'] }}" class="bg-surface-card rounded-card border border-outline-variant p-5 hover:border-accent transition-colors">
                 <div class="flex items-center justify-between gap-3">
                     <span class="w-11 h-11 rounded-lg flex items-center justify-center {{ $item['tone'] }}"><x-icon :name="$item['icon']" class="h-6 w-6" /></span>
-                    <span class="text-3xl font-extrabold text-primary">{{ $item['count'] }}</span>
+                    <span class="font-serif text-3xl font-extrabold text-primary">{{ $item['count'] }}</span>
                 </div>
                 <p class="mt-3 text-sm font-semibold text-on-surface">{{ $item['label'] }}</p>
             </a>

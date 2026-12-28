@@ -16,6 +16,12 @@
     $welcomeParagraphs = collect(preg_split('/\R{2,}/', trim((string) ($settings['welcome_body'] ?? ''))))
         ->map(fn (string $p): string => trim($p))
         ->filter();
+    $leaderInitials = collect(preg_split('/[\s,]+/', trim((string) $leaderName)))
+        ->filter()
+        ->reject(fn (string $word): bool => str_contains($word, '.'))
+        ->take(2)
+        ->map(fn (string $word): string => mb_strtoupper(mb_substr($word, 0, 1)))
+        ->implode('');
 
     $visionText = $settings['vision_text'] ?? 'Menjadi institut teknologi informasi unggul dalam riset terapan dan inovasi digital.';
 @endphp
@@ -84,19 +90,19 @@
 
                                 <div class="grid grid-cols-2 gap-3">
                                     <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-mono text-2xl font-bold text-accent-bright">{{ $studyPrograms->count() }}+</p>
+                                        <p class="font-serif text-2xl font-bold text-accent-bright">{{ $studyPrograms->count() }}+</p>
                                         <p class="mt-1 text-xs font-medium text-slate-300">Program Studi Aktif</p>
                                     </div>
                                     <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-mono text-2xl font-bold text-white">{{ $facilities->count() }}+</p>
+                                        <p class="font-serif text-2xl font-bold text-white">{{ $facilities->count() }}+</p>
                                         <p class="mt-1 text-xs font-medium text-slate-300">Fasilitas &amp; Lab</p>
                                     </div>
                                     <div class="rounded-xl border border-primary-soft bg-primary/80 p-4">
-                                        <p class="font-mono text-2xl font-bold text-white">{{ $latestNews->count() > 0 ? 'Aktif' : '—' }}</p>
+                                        <p class="font-serif text-2xl font-bold text-white">{{ $latestNews->count() > 0 ? 'Aktif' : '—' }}</p>
                                         <p class="mt-1 text-xs font-medium text-slate-300">Riset &amp; Publikasi</p>
                                     </div>
                                     <div class="rounded-xl border border-accent/40 bg-accent/10 p-4">
-                                        <p class="font-mono text-2xl font-bold text-accent-bright">{{ $featuredProjects->count() }}+</p>
+                                        <p class="font-serif text-2xl font-bold text-accent-bright">{{ $featuredProjects->count() }}+</p>
                                         <p class="mt-1 text-xs font-medium text-slate-200">Karya Unggulan</p>
                                     </div>
                                 </div>
@@ -124,9 +130,9 @@
                         @if ($leaderPhoto)
                             <img src="{{ image_url($leaderPhoto) }}" alt="{{ $leaderName }}" class="aspect-[4/5] w-full object-cover">
                         @else
-                            <div class="bg-tech-grid flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-8 text-center">
+                            <div class="bg-tech-grid flex aspect-[4/3] w-full flex-col items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent/80 p-8 text-center">
                                 <span class="flex h-20 w-20 items-center justify-center rounded-full border-2 border-accent/60 bg-primary/70 text-2xl font-extrabold text-accent-bright">
-                                    {{ collect(explode(' ', $leaderName))->filter()->take(2)->map(fn ($w) => mb_substr($w, 0, 1))->implode('') }}
+                                    {{ $leaderInitials }}
                                 </span>
                                 <p class="mt-4 text-sm font-bold text-white">{{ $leaderName }}</p>
                                 <p class="mt-0.5 text-xs font-medium text-accent-bright">{{ $leaderRole }}</p>
@@ -275,7 +281,7 @@
                                 @if ($facility->image)
                                     <img src="{{ image_url($facility->image) }}" alt="{{ $facility->name }}" class="h-full w-full object-cover" loading="lazy">
                                 @else
-                                    <div class="bg-tech-grid flex h-full w-full items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent-dark/80 p-5">
+                                    <div class="bg-tech-grid flex h-full w-full items-center justify-center bg-gradient-to-br from-primary via-primary-soft to-accent/80 p-5">
                                         <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/15 text-accent-bright ring-1 ring-accent/30">
                                             <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                                 <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
