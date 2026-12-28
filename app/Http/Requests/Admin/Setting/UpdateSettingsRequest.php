@@ -16,8 +16,14 @@ class UpdateSettingsRequest extends FormRequest
         $rules = ['settings' => ['required', 'array']];
 
         foreach ($this->input('settings', []) as $key => $value) {
+            if ($key === 'welcome_leader_photo') {
+                continue;
+            }
+
             $rules['settings.'.$key] = ['nullable', 'string', 'max:5000'];
         }
+
+        $rules['welcome_leader_photo'] = ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'];
 
         return $rules;
     }
@@ -28,6 +34,9 @@ class UpdateSettingsRequest extends FormRequest
             'settings.required' => 'Data pengaturan wajib diisi.',
             'settings.*.string' => 'Nilai pengaturan harus berupa teks.',
             'settings.*.max' => 'Nilai pengaturan terlalu panjang (maksimal 5000 karakter).',
+            'welcome_leader_photo.image' => 'Foto rektor harus berupa berkas gambar.',
+            'welcome_leader_photo.mimes' => 'Foto rektor harus berformat jpg, jpeg, png, atau webp.',
+            'welcome_leader_photo.max' => 'Ukuran foto rektor maksimal 2 MB.',
         ];
     }
 }
