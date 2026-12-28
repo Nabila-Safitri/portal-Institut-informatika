@@ -17,7 +17,7 @@
                     <img src="{{ asset('images/logo.svg') }}" alt="" class="h-9 w-auto">
                 </div>
                 <div class="min-w-0">
-                    <p class="font-bold leading-tight truncate">Institut Informatika</p>
+                    <p class="font-serif font-bold leading-tight truncate">Institut Informatika</p>
                     <p class="text-xs text-primary-container">Panel Admin</p>
                 </div>
             </div>
@@ -29,7 +29,8 @@
                         ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard', 'icon' => 'dashboard'],
                         ['label' => 'Berita', 'route' => 'admin.news.index', 'pattern' => 'admin.news.*', 'icon' => 'newspaper'],
                         ['label' => 'Pengumuman', 'route' => 'admin.announcements.index', 'pattern' => 'admin.announcements.*', 'icon' => 'campaign'],
-                        ['label' => 'Proyek Mahasiswa', 'route' => 'admin.student-projects.index', 'pattern' => 'admin.student-projects.*', 'icon' => 'folder_special'],
+                        ['label' => 'Proyek Mahasiswa', 'route' => 'admin.student-projects.index', 'pattern' => 'admin.student-projects.*', 'except' => 'admin.student-projects.trash*', 'icon' => 'folder_special'],
+                        ['label' => 'Sampah Proyek', 'route' => 'admin.student-projects.trash', 'pattern' => 'admin.student-projects.trash*', 'icon' => 'trash'],
                         ['label' => 'Tag Portofolio', 'route' => 'admin.tags.index', 'pattern' => 'admin.tags.*', 'icon' => 'sell'],
                     ];
                     if ($isAdmin) {
@@ -43,9 +44,13 @@
                 @endphp
 
                 @foreach ($menu as $item)
+                    @php
+                        $isActive = request()->routeIs($item['pattern'])
+                            && (! isset($item['except']) || ! request()->routeIs($item['except']));
+                    @endphp
                     <a href="{{ route($item['route']) }}"
-                       @if (request()->routeIs($item['pattern'])) aria-current="page" @endif
-                       class="flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors {{ request()->routeIs($item['pattern']) ? 'bg-accent text-on-accent font-semibold' : 'text-on-primary hover:bg-primary-soft' }}">
+                       @if ($isActive) aria-current="page" @endif
+                       class="flex items-center gap-3 px-3 py-2.5 rounded-md transition-colors {{ $isActive ? 'bg-accent text-on-accent font-semibold' : 'text-on-primary hover:bg-primary-soft' }}">
                         <span class="w-5 text-center" aria-hidden="true"><x-icon :name="$item['icon']" class="h-5 w-5" /></span>
                         <span class="truncate">{{ $item['label'] }}</span>
                     </a>

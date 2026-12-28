@@ -50,10 +50,17 @@ Route::prefix('admin')
 
         Route::resource('news', AdminNewsController::class)->except('show');
         Route::resource('announcements', AdminAnnouncementController::class)->except('show');
+        Route::get('student-projects/trash', [AdminStudentProjectController::class, 'trash'])->name('student-projects.trash');
+        Route::post('student-projects/{student_project}/restore', [AdminStudentProjectController::class, 'restore'])
+            ->withTrashed()
+            ->name('student-projects.restore');
         Route::resource('student-projects', AdminStudentProjectController::class)->except('show');
         Route::resource('tags', AdminTagController::class)->except('show');
 
         Route::middleware('role:admin')->group(function (): void {
+            Route::delete('student-projects/{student_project}/force-delete', [AdminStudentProjectController::class, 'forceDelete'])
+                ->withTrashed()
+                ->name('student-projects.force-delete');
             Route::resource('study-programs', AdminStudyProgramController::class)->except('show');
             Route::resource('facilities', AdminFacilityController::class)->except('show');
             Route::get('settings', [SettingController::class, 'edit'])->name('settings.edit');

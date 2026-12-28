@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 #[Fillable([
     'study_program_id',
@@ -30,6 +31,8 @@ class StudentProject extends Model
 {
     /** @use HasFactory<StudentProjectFactory> */
     use HasFactory;
+
+    use SoftDeletes;
 
     public const STATUS_DRAFT = 'draft';
 

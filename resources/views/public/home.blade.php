@@ -7,7 +7,7 @@
     $heroCtaUrl = (str_starts_with($rawHeroCtaUrl, '/') || in_array(strtolower((string) $heroCtaScheme), ['http', 'https'], true))
         ? $rawHeroCtaUrl
         : route('portfolio.index');
-    $heroImage = $settings['hero_image'] ?? null;
+    $heroTitleParts = explode('Inovasi Masa Depan', (string) $heroTitle, 2);
 
     $welcomeTitle = $settings['welcome_title'] ?? 'Sambutan Pimpinan';
     $leaderName = $settings['welcome_leader_name'] ?? 'Pimpinan Institut Informatika';
@@ -28,21 +28,22 @@
 
 <x-layouts.public title="Beranda">
     {{-- 1. Hero Section --}}
-    <section class="relative overflow-hidden border-b border-primary-soft bg-primary text-on-primary">
+    <section class="relative overflow-hidden border-b border-primary-soft bg-primary font-hero text-on-primary">
         <div class="bg-tech-grid pointer-events-none absolute inset-0 opacity-70"></div>
-        <div class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-accent/15 blur-3xl"></div>
-        <div class="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-blue-500/10 blur-3xl"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
             <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
                 <div class="lg:col-span-7">
-                    <x-badge variant="dark-accent" class="mb-5 px-3 py-1">
-                        <span class="h-1.5 w-1.5 rounded-full bg-accent-bright"></span>
-                        Kampus Teknologi &amp; Inovasi
-                    </x-badge>
+                    <p class="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#F5A416]">
+                        KAMPUS TEKNOLOGI &amp; INOVASI
+                    </p>
 
-                    <h1 class="text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                        {{ $heroTitle }}
+                    <h1 class="font-hero text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                        @if (count($heroTitleParts) > 1)
+                            {{ $heroTitleParts[0] }}<span class="text-[#F5A416]">Inovasi Masa Depan</span>{{ $heroTitleParts[1] }}
+                        @else
+                            {{ $heroTitle }}
+                        @endif
                     </h1>
 
                     <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
@@ -52,7 +53,7 @@
                     <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                         <a
                             href="{{ $heroCtaUrl }}"
-                            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-accent px-6 text-sm font-bold text-on-accent transition-colors hover:bg-accent-bright"
+                            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#F5A416] px-7 text-sm font-bold text-[#0B1B3B] transition-colors hover:bg-[#FFB836]"
                         >
                             {{ $heroCtaLabel }}
                             <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -62,50 +63,51 @@
                         </a>
                         <a
                             href="{{ route('study-programs.index') }}"
-                            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-500/70 bg-primary-soft/50 px-6 text-sm font-semibold text-white transition-colors hover:border-accent-bright hover:text-accent-bright"
+                            class="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/40 px-7 text-sm font-semibold text-white transition-colors hover:border-[#F5A416] hover:text-[#F5A416]"
                         >
                             Lihat Program Studi
                         </a>
                     </div>
                 </div>
 
-                {{-- Visual Showcase Card --}}
                 <div class="lg:col-span-5">
-                    @if ($heroImage)
-                        <div class="overflow-hidden rounded-2xl border border-accent/30 bg-primary-soft p-2 shadow-2xl shadow-black/30">
-                            <img src="{{ image_url($heroImage) }}" alt="{{ $heroTitle }}" class="aspect-[4/3] w-full rounded-xl object-cover">
-                        </div>
-                    @else
-                        <div
-                            class="rounded-2xl border border-accent/30 bg-white/5 p-5 shadow-2xl shadow-black/30 sm:p-7"
-                            style="background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 20px 20px;"
-                        >
-                            <div class="flex items-center justify-between gap-3">
-                                <h2 class="text-sm font-semibold text-accent">Proyek Mahasiswa Terbaru</h2>
-                                <div class="flex gap-1.5" aria-hidden="true">
-                                    <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
-                                    <span class="h-2.5 w-2.5 rounded-full bg-white/40"></span>
-                                    <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
-                                </div>
-                            </div>
+                    <div class="rounded-2xl border border-outline-variant border-t-4 border-t-[#F5A416] bg-surface-card p-5 shadow-2xl shadow-black/30 sm:p-6">
+                        <h2 class="font-hero text-xs font-bold uppercase tracking-[0.18em] text-primary">
+                            PROYEK MAHASISWA TERBARU
+                        </h2>
 
-                            <div class="mt-5 space-y-3">
-                                @forelse ($heroProjects as $project)
-                                    <div class="rounded-xl border border-white/10 bg-primary/70 p-4">
+                        <div class="mt-4 divide-y divide-outline-variant">
+                            @forelse ($heroProjects as $project)
+                                <div class="flex gap-3 py-3.5 first:pt-0 last:pb-0">
+                                    <div class="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-primary-soft">
+                                        @if ($project->thumbnail)
+                                            <img src="{{ image_url($project->thumbnail) }}" alt="{{ $project->title }}" class="h-full w-full object-cover" loading="lazy">
+                                        @else
+                                            <div class="bg-tech-grid flex h-full w-full items-center justify-center bg-primary text-[#F5A416]">
+                                                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                                    <polyline points="21 15 16 10 5 21" />
+                                                </svg>
+                                            </div>
+                                        @endif
+                                    </div>
+
+                                    <div class="min-w-0 flex-1">
                                         <a
                                             href="{{ route('portfolio.show', $project) }}"
-                                            class="font-serif font-bold leading-snug text-white transition-colors hover:text-accent"
+                                            class="font-hero line-clamp-2 text-sm font-bold leading-snug text-primary transition-colors hover:text-[#B47408]"
                                         >
                                             {{ $project->title }}
                                         </a>
-                                        <p class="mt-1 truncate text-xs text-slate-300" title="{{ $project->student_name }}">{{ $project->student_name }}</p>
+                                        <p class="mt-0.5 truncate text-xs text-on-surface-variant" title="{{ $project->student_name }}">{{ $project->student_name }}</p>
 
                                         @if ($project->tags->isNotEmpty())
-                                            <div class="mt-2.5 flex flex-wrap gap-1.5">
+                                            <div class="mt-2 flex flex-wrap gap-1">
                                                 @foreach ($project->tags as $tag)
                                                     <a
                                                         href="{{ route('portfolio.index', ['tag' => $tag->slug]) }}"
-                                                        class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-primary"
+                                                        class="rounded-full bg-accent-container px-2.5 py-0.5 text-[11px] font-semibold text-on-accent-container transition-colors hover:bg-accent hover:text-on-accent"
                                                     >
                                                         {{ $tag->name }}
                                                     </a>
@@ -113,12 +115,23 @@
                                             </div>
                                         @endif
                                     </div>
-                                @empty
-                                    <p class="text-sm text-slate-300">Belum ada proyek</p>
-                                @endforelse
-                            </div>
+                                </div>
+                            @empty
+                                <p class="py-4 text-sm text-on-surface-variant">Belum ada proyek</p>
+                            @endforelse
                         </div>
-                    @endif
+
+                        <a
+                            href="{{ route('portfolio.index') }}"
+                            class="mt-5 inline-flex items-center gap-1.5 font-hero text-sm font-semibold text-[#A96A08] transition-colors hover:text-[#F5A416]"
+                        >
+                            Lihat semua proyek
+                            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>

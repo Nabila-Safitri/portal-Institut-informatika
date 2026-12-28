@@ -1,6 +1,9 @@
 <x-layouts.admin :title="'Proyek Mahasiswa'">
     <x-slot:headerActions>
-        <a href="{{ route('admin.student-projects.create') }}" class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-soft">+ Tambah Proyek</a>
+        <div class="flex items-center gap-2">
+            <a href="{{ route('admin.student-projects.trash') }}" class="inline-flex items-center gap-1.5 rounded-md border border-outline px-4 py-2.5 text-sm font-semibold text-on-surface hover:bg-surface-muted">Sampah</a>
+            <a href="{{ route('admin.student-projects.create') }}" class="inline-flex items-center gap-2 rounded-md bg-primary px-4 py-2.5 text-sm font-semibold text-white hover:bg-primary-soft">+ Tambah Proyek</a>
+        </div>
     </x-slot:headerActions>
 
     <div class="bg-surface-card rounded-card border border-outline-variant p-4 sm:p-5">

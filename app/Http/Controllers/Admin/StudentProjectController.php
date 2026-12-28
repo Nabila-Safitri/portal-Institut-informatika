@@ -92,11 +92,36 @@ class StudentProjectController extends Controller
         return redirect()->route('admin.student-projects.index')->with('status', 'Proyek mahasiswa berhasil diperbarui.');
     }
 
+    public function trash(): View
+    {
+        $projects = StudentProject::onlyTrashed()
+            ->with(['studyProgram', 'tags'])
+            ->orderByDesc('deleted_at')
+            ->paginate(10);
+
+        return view('admin.student-projects.trash', compact('projects'));
+    }
+
     public function destroy(StudentProject $student_project): RedirectResponse
     {
-        $this->deleteImage($student_project->thumbnail);
         $student_project->delete();
 
-        return redirect()->route('admin.student-projects.index')->with('status', 'Proyek mahasiswa berhasil dihapus.');
+        return redirect()->route('admin.student-projects.index')->with('status', 'Proyek mahasiswa dipindahkan ke sampah.');
+    }
+
+    public function restore(StudentProject $student_project): RedirectResponse
+    {
+        $student_project->restore();
+
+        return redirect()->route('admin.student-projects.trash')->with('status', 'Proyek mahasiswa berhasil dipulihkan.');
+    }
+
+    public function forceDelete(StudentProject $student_project): RedirectResponse
+    {
+        $student_project->tags()->detach();
+        $this->deleteImage($student_project->thumbnail);
+        $student_project->forceDelete();
+
+        return redirect()->route('admin.student-projects.trash')->with('status', 'Proyek mahasiswa berhasil dihapus permanen.');
     }
 }
