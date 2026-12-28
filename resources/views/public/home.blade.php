@@ -76,26 +76,36 @@
                             <img src="{{ image_url($heroImage) }}" alt="{{ $heroTitle }}" class="aspect-[4/3] w-full rounded-xl object-cover">
                         </div>
                     @else
-                        <div class="rounded-2xl border border-outline-variant border-t-4 border-t-accent bg-surface-card p-5 shadow-2xl shadow-black/30 sm:p-6">
-                            <h2 class="font-serif text-lg font-bold text-primary sm:text-xl">Karya Mahasiswa</h2>
+                        <div
+                            class="rounded-2xl border border-accent/30 bg-white/5 p-5 shadow-2xl shadow-black/30 sm:p-7"
+                            style="background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 20px 20px;"
+                        >
+                            <div class="flex items-center justify-between gap-3">
+                                <h2 class="text-sm font-semibold text-accent">Proyek Mahasiswa Terbaru</h2>
+                                <div class="flex gap-1.5" aria-hidden="true">
+                                    <span class="h-2.5 w-2.5 rounded-full bg-accent"></span>
+                                    <span class="h-2.5 w-2.5 rounded-full bg-white/40"></span>
+                                    <span class="h-2.5 w-2.5 rounded-full bg-white/20"></span>
+                                </div>
+                            </div>
 
-                            <div class="mt-3 divide-y divide-outline-variant">
+                            <div class="mt-5 space-y-3">
                                 @forelse ($heroProjects as $project)
-                                    <div class="py-4 first:pt-1 last:pb-1">
+                                    <div class="rounded-xl border border-white/10 bg-primary/70 p-4">
                                         <a
                                             href="{{ route('portfolio.show', $project) }}"
-                                            class="font-semibold leading-snug text-primary transition-colors hover:text-accent-dark"
+                                            class="font-serif font-bold leading-snug text-white transition-colors hover:text-accent"
                                         >
                                             {{ $project->title }}
                                         </a>
-                                        <p class="mt-1 text-xs text-on-surface-variant">{{ $project->student_name }}</p>
+                                        <p class="mt-1 truncate text-xs text-slate-300" title="{{ $project->student_name }}">{{ $project->student_name }}</p>
 
                                         @if ($project->tags->isNotEmpty())
                                             <div class="mt-2.5 flex flex-wrap gap-1.5">
                                                 @foreach ($project->tags as $tag)
                                                     <a
                                                         href="{{ route('portfolio.index', ['tag' => $tag->slug]) }}"
-                                                        class="inline-flex items-center rounded-full bg-accent-container px-3 py-1 text-xs font-semibold text-on-accent-container transition-colors hover:bg-accent hover:text-on-accent"
+                                                        class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-semibold text-accent transition-colors hover:bg-accent hover:text-primary"
                                                     >
                                                         {{ $tag->name }}
                                                     </a>
@@ -104,7 +114,7 @@
                                         @endif
                                     </div>
                                 @empty
-                                    <p class="py-5 text-sm text-on-surface-variant">Belum ada proyek</p>
+                                    <p class="text-sm text-slate-300">Belum ada proyek</p>
                                 @endforelse
                             </div>
                         </div>

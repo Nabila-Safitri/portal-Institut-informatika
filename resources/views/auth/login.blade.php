@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Masuk Admin — Institut Informatika</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-surface text-on-surface">
@@ -11,7 +12,11 @@
         <aside class="lg:col-span-5 bg-primary text-on-primary p-8 lg:p-14 flex flex-col justify-between gap-10">
             <div class="space-y-10">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3 self-start">
-                    <span class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center font-bold shrink-0">&lt;/&gt;</span>
+                    <span class="flex shrink-0 items-center justify-center rounded-md bg-white p-1.5">
+                        <img src="{{ asset('images/logo.svg') }}"
+                            alt=""
+                            class="h-9 w-auto">
+                    </span>
                     <span class="flex flex-col">
                         <span class="font-serif font-bold leading-tight">Institut Informatika</span>
                         <span class="text-xs text-primary-container">Portal Akademik &amp; Riset</span>
@@ -31,7 +36,7 @@
             </div>
 
             <div class="pt-5 border-t border-primary-soft flex flex-wrap items-center justify-between gap-3 text-sm">
-                <a href="{{ route('home') }}" class="text-accent hover:underline">&larr; Kembali ke Beranda</a>
+                <a href="{{ route('home') }}" class="text-accent hover:underline">Kembali ke Beranda</a>
                 <span class="text-primary-container">&copy; 2026 Institut Informatika</span>
             </div>
         </aside>
@@ -82,7 +87,7 @@
                     </label>
 
                     <button type="submit" class="w-full rounded-md bg-primary text-on-primary py-3.5 text-sm font-semibold hover:bg-primary-soft transition-colors focus:outline-none focus:ring-2 focus:ring-accent">
-                        Masuk &rarr;
+                        Masuk
                     </button>
                 </form>
             </div>

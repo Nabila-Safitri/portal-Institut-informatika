@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ isset($title) ? $title.' — ' : '' }}Panel Admin · Institut Informatika</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-surface text-on-surface" x-data="{ sidebar: false }">
@@ -12,7 +13,9 @@
 
         <aside x-cloak :class="sidebar ? 'translate-x-0' : '-translate-x-full'" class="fixed inset-y-0 left-0 z-40 w-64 bg-primary text-on-primary flex flex-col transition-transform duration-200 lg:static lg:translate-x-0 lg:shrink-0">
             <div class="p-5 flex items-center gap-3 border-b border-primary-soft">
-                <div class="w-10 h-10 rounded-md bg-accent text-on-accent flex items-center justify-center font-bold shrink-0">&lt;/&gt;</div>
+                <div class="shrink-0 rounded-xl bg-white p-1.5">
+                    <img src="{{ asset('images/logo.svg') }}" alt="" class="h-9 w-auto">
+                </div>
                 <div class="min-w-0">
                     <p class="font-bold leading-tight truncate">Institut Informatika</p>
                     <p class="text-xs text-primary-container">Panel Admin</p>

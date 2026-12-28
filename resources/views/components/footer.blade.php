@@ -27,13 +27,11 @@
             {{-- Identitas Kampus --}}
             <div class="lg:col-span-5">
                 <a href="{{ route('home') }}" class="inline-flex items-center gap-3">
-                    <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 text-accent-bright ring-1 ring-accent/30">
-                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                            <polyline points="4 17 10 11 4 5" />
-                            <line x1="12" y1="19" x2="20" y2="19" />
-                        </svg>
+                    <span class="flex shrink-0 items-center justify-center rounded-xl bg-white p-1.5">
+                        <img src="{{ asset('images/logo.svg') }}"
+                            alt=""
+                            class="h-10 w-auto">
                     </span>
-                    <span class="font-serif text-lg font-bold tracking-tight text-white">{{ $siteName }}</span>
                 </a>
                 <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-300">
                     {{ $siteTagline }}

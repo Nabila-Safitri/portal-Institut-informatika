@@ -23,12 +23,9 @@
     <div class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         {{-- Logo & Nama Kampus --}}
         <a href="{{ route('home') }}" class="flex min-w-0 items-center gap-3 focus:outline-none">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary text-accent">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="4 17 10 11 4 5" />
-                    <line x1="12" y1="19" x2="20" y2="19" />
-                </svg>
-            </span>
+            <img src="{{ asset('images/logo.svg') }}"
+                alt=""
+                class="h-10 w-auto shrink-0">
             <span class="min-w-0">
                 <span class="block truncate font-serif text-sm font-bold leading-tight text-primary sm:text-base">{{ $siteName }}</span>
                 <span class="block truncate text-[11px] font-medium text-on-surface-variant">Portal Akademik &amp; Inovasi</span>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ isset($title) ? $title.' — ' : '' }}{{ $siteSettings['site_name'] ?? 'Institut Informatika' }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}">
     <meta name="description" content="{{ $metaDescription ?? ($siteSettings['site_tagline'] ?? 'Portal resmi Institut Informatika: informasi akademik, berita, pengumuman, program studi, fasilitas, dan portofolio proyek mahasiswa.') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
