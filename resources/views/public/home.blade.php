@@ -40,7 +40,7 @@
 
                     <h1 class="font-hero text-3xl font-extrabold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
                         @if (count($heroTitleParts) > 1)
-                            {{ $heroTitleParts[0] }}<span class="text-[#F5A416]">Inovasi Masa Depan</span>{{ $heroTitleParts[1] }}
+                            {{ $heroTitleParts[0] }} <span class="text-[#F5A416]">Inovasi Masa Depan</span>{{ $heroTitleParts[1] }}
                         @else
                             {{ $heroTitle }}
                         @endif
